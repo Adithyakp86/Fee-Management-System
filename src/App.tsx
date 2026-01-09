@@ -1,24 +1,22 @@
-import React from 'react';
-import logo from './logo.svg';
+import React, { useState } from 'react';
 import './App.css';
+import Header from './components/Header';
+import Hero from './components/Hero';
+import Dashboard from './components/Dashboard';
+import Footer from './components/Footer';
 
 function App() {
+  const [currentPage, setCurrentPage] = useState<'home' | 'dashboard' | 'students' | 'fees' | 'reports' | 'settings' | 'login' | 'register'>('home');
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Header currentPage={currentPage} setCurrentPage={setCurrentPage} />
+      {currentPage === 'home' && <Hero />}
+      {(currentPage === 'dashboard' || currentPage === 'students' || 
+        currentPage === 'fees' || currentPage === 'reports' || 
+        currentPage === 'settings') && <Dashboard page={currentPage} />}
+      {(currentPage === 'login' || currentPage === 'register') && <Hero />}
+      <Footer />
     </div>
   );
 }
